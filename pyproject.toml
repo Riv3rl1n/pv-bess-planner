@@ -1,0 +1,24 @@
+[project]
+name = "pv-bess-planner"
+version = "0.1.0"
+description = "A config-driven Python toolkit for PV and battery storage sizing and simulation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "pyyaml",
+    "pydantic",
+    "pvlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

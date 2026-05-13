@@ -1,0 +1,71 @@
+project:
+  name: cni_pv_bess_sizing_example
+  analysis_mode: sizing
+  use_case: cni_self_consumption
+  technology: pv_bess
+  timestep: 15min
+  currency: EUR
+
+site:
+  country: Germany
+  city: Example City
+  latitude: 48.626
+  longitude: 9.237
+  timezone: Europe/Berlin
+
+load:
+  source: csv
+  file_path: data/load_profile_example_2025.csv
+  timestamp_column: timestamp
+  value_column: load_kw
+
+bill:
+  source: csv
+  file_path: data/bills/monthly_bill_template_2025.csv
+
+pv:
+  yield_source: pvgis
+
+  system:
+    tilt_deg: 15
+    azimuth_deg: 180
+    losses_percent: 14
+
+  pvgis:
+    year: 2023
+    peakpower_kwp: 1
+    pvtechchoice: crystSi
+    mountingplace: building
+    raddatabase: PVGIS-SARAH3
+
+  sizing:
+    min_capacity_kwp: 0
+    max_capacity_kwp: 1500
+    step_kwp: 100
+
+battery:
+  enabled: true
+
+  system:
+    charge_efficiency: 0.95
+    discharge_efficiency: 0.95
+    min_soc: 0.10
+    max_soc: 0.95
+    initial_soc: 0.50
+
+  sizing:
+    min_capacity_kwh: 0
+    max_capacity_kwh: 1000
+    step_capacity_kwh: 250
+
+    min_power_kw: 0
+    max_power_kw: 500
+    step_power_kw: 250
+
+  dispatch:
+    strategy: maximize_self_consumption
+    allow_grid_charging: false
+
+sizing_objective:
+  metric: max_total_savings_under_high_self_consumption
+  min_self_consumption_rate: 0.80
